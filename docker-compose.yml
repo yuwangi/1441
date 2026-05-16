@@ -1,0 +1,17 @@
+services:
+  chatbot:
+    build: .
+    container_name: longmao-chatbot
+    ports:
+      - "8207:8207"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    restart: always
+    networks:
+      - chatbot-network
+
+networks:
+  chatbot-network:
+    driver: bridge
